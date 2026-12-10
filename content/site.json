@@ -15,7 +15,8 @@
     "phoneHref": "tel:+201006670222",
     "linkedin": "",
     "cv": "/Islam_Sayed_CV.pdf",
-    "photo": "/islam.png"
+    "photo": "/assets/uploads/islam-sayed.webp",
+    "photoMode": "cutout"
   },
   "hero": {
     "status": "Founder & CEO · Viora Travel · Egypt",
@@ -32,16 +33,16 @@
       "label": "Viora"
     },
     {
+      "href": "#clients",
+      "label": "Clients"
+    },
+    {
       "href": "#journey",
       "label": "Journey"
     },
     {
       "href": "#experience",
       "label": "Experience"
-    },
-    {
-      "href": "#principles",
-      "label": "Principles"
     },
     {
       "href": "#contact",
@@ -143,6 +144,63 @@
       {
         "label": "Focus",
         "value": "Strategy & Commercial Growth"
+      }
+    ]
+  },
+  "clients": {
+    "label": "Corporate Clients",
+    "heading": "Trusted by *leading* companies.",
+    "lead": "Organisations that rely on Viora Travel for corporate travel, incentive trips and business events.",
+    "items": [
+      {
+        "name": "Fresh",
+        "sector": "Home Appliances",
+        "logo": "/assets/clients/fresh.svg"
+      },
+      {
+        "name": "Saudi German Hospital",
+        "sector": "Healthcare",
+        "logo": "/assets/clients/saudi-german.svg"
+      },
+      {
+        "name": "Metrotec",
+        "sector": "Water Meter Manufacturing",
+        "logo": ""
+      },
+      {
+        "name": "PET",
+        "sector": "Plastics Manufacturing",
+        "logo": ""
+      },
+      {
+        "name": "pladis",
+        "sector": "Food & Snacks · Türkiye",
+        "logo": "/assets/clients/pladis.png"
+      },
+      {
+        "name": "Ahdaf",
+        "sector": "Corporate Client",
+        "logo": ""
+      },
+      {
+        "name": "Citadel International School",
+        "sector": "Education",
+        "logo": ""
+      },
+      {
+        "name": "Cemex",
+        "sector": "Building Materials",
+        "logo": "/assets/clients/cemex.svg"
+      },
+      {
+        "name": "Media",
+        "sector": "Corporate Client",
+        "logo": ""
+      },
+      {
+        "name": "Wadi El Nil Cement",
+        "sector": "Cement",
+        "logo": ""
       }
     ]
   },

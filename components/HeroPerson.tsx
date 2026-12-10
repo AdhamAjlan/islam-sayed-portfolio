@@ -18,11 +18,14 @@ export default function HeroPerson() {
   const stage = useRef<HTMLDivElement>(null);
   const opBack = useRef<SVGPathElement>(null);
   const opFront = useRef<SVGPathElement>(null);
+  const img = useRef<HTMLImageElement>(null);
   const [hasImg, setHasImg] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
   // a new photo (e.g. just uploaded) gets a fresh chance to load
   const [src, setSrc] = useState(person.photo);
   if (src !== person.photo) { setSrc(person.photo); setHasImg(false); setImgFailed(false); }
+  // a cached image can finish loading before React attaches onLoad — check after hydration
+  useEffect(() => { const el = img.current; if (el?.complete) el.naturalWidth ? setHasImg(true) : setImgFailed(true); }, [src]);
 
   useEffect(() => {
     const reduce = prefersReducedMotion();
@@ -63,7 +66,7 @@ export default function HeroPerson() {
           </svg>
           {!imgFailed && src && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={src} src={src} alt="" onLoad={() => setHasImg(true)} onError={() => setImgFailed(true)} />
+            <img ref={img} key={src} src={src} alt="" onLoad={() => setHasImg(true)} onError={() => setImgFailed(true)} />
           )}
         </div>
         <svg className="orbit orbit--front" viewBox="-300 -80 600 160" preserveAspectRatio="none">

@@ -10,6 +10,7 @@ type Cmd = [label: string, kind: string, run: () => void];
 const commands = (email: string, cv: string, name: string): Cmd[] => [
   ["Go to About", "Section", () => goTo("#about")],
   ["Viora Travel — company profile", "Section", () => goTo("#company")],
+  ["Corporate clients", "Section", () => goTo("#clients")],
   ["Fly the Journey", "Section", () => goTo("#journey")],
   ["Experience at Travco", "Section", () => goTo("#experience")],
   ["Leadership Principles", "Section", () => goTo("#principles")],

@@ -4,6 +4,7 @@ import { EditProvider } from "@/components/Edit";
 import Nav from "@/components/Nav";
 import Journey from "@/components/Journey";
 import Principles from "@/components/Principles";
+import Clients from "@/components/Clients";
 import PlaneCursor from "@/components/PlaneCursor";
 import CommandPalette from "@/components/CommandPalette";
 import Motion from "@/components/Motion";
@@ -21,6 +22,7 @@ export default async function Home() {
         <Stats c={content} />
         <About c={content} />
         <Company c={content} />
+        <Clients />
         <Journey />
         <Experience c={content} />
         <Principles />

@@ -2,6 +2,7 @@
 
 import { openCommands } from "@/lib/site";
 import { T, useContent } from "./Edit";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Nav() {
   const { person, nav } = useContent();
@@ -15,6 +16,7 @@ export default function Nav() {
         {nav.map((l, i) => <a key={l.href} href={l.href}><T p={`nav.${i}.label`} /></a>)}
       </nav>
       <div className="nav__right">
+        <ThemeToggle />
         <button className="nav__cmd" aria-label="Open command menu" onClick={openCommands}>
           <span className="t">Search</span><span className="kbd">Ctrl K</span>
         </button>

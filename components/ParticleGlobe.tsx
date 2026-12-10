@@ -86,6 +86,10 @@ export default function ParticleGlobe() {
     window.addEventListener("site:globe-next", next);
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }); io.observe(cv);
 
+    let light = document.documentElement.dataset.theme === "light";
+    const mo = new MutationObserver(() => { light = document.documentElement.dataset.theme === "light"; });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
     const tick = () => {
       raf = requestAnimationFrame(tick);
       if (!visible) return;
@@ -98,14 +102,16 @@ export default function ParticleGlobe() {
         if (d2 < 12000) { const d = Math.sqrt(d2) + .01, f = (110 - d) * .09; p.vx += dx / d * f; p.vy += dy / d * f; }
         p.vx *= .82; p.vy *= .82; p.x += p.vx; p.y += p.vy;
         const sp = Math.min(1, Math.hypot(p.vx, p.vy) / 6);
-        ctx.fillStyle = p.g ? `rgba(255,200,74,${.8 + sp * .2})` : `rgba(${190 + sp * 60},${225 - sp * 20},${228 - sp * 150},${.45 + sp * .5})`;
+        ctx.fillStyle = light
+          ? (p.g ? `rgba(224,148,0,${.85 + sp * .15})` : `rgba(${5 + sp * 210},${80 + sp * 60},${95 - sp * 90},${.5 + sp * .45})`)
+          : (p.g ? `rgba(255,200,74,${.8 + sp * .2})` : `rgba(${190 + sp * 60},${225 - sp * 20},${228 - sp * 150},${.45 + sp * .5})`);
         ctx.fillRect(p.x, p.y, p.s, p.s);
       }
     };
     tick();
 
     return () => {
-      cancelAnimationFrame(raf); clearInterval(auto); clearTimeout(rt); ro.disconnect(); io.disconnect();
+      cancelAnimationFrame(raf); clearInterval(auto); clearTimeout(rt); ro.disconnect(); io.disconnect(); mo.disconnect();
       cv.removeEventListener("pointermove", setMouse); cv.removeEventListener("pointerleave", onLeave); cv.removeEventListener("click", onClick);
       window.removeEventListener("site:globe-next", next);
     };
