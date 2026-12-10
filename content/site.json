@@ -15,7 +15,8 @@
     "phoneHref": "tel:+201006670222",
     "linkedin": "",
     "cv": "/Islam_Sayed_CV.pdf",
-    "photo": "/islam.png"
+    "photo": "/islam.png",
+    "photoMode": "cutout"
   },
   "hero": {
     "status": "Founder & CEO · Viora Travel · Egypt",

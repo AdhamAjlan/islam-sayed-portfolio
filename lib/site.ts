@@ -15,6 +15,7 @@ export function goTo(selector: string) {
 
 export const toast = (message: string) => window.dispatchEvent(new CustomEvent("site:toast", { detail: message }));
 export const openCommands = () => window.dispatchEvent(new Event("site:cmdk"));
+export const openPortraitUploader = () => window.dispatchEvent(new Event("site:portrait"));
 export const nextDestination = () => window.dispatchEvent(new Event("site:globe-next"));
 
 export const prefersReducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;

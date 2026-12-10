@@ -50,7 +50,7 @@ export default function HeroPerson() {
   }, []);
 
   return (
-    <div className={`person${hasImg ? " has-img" : ""}`} ref={root} aria-hidden="true">
+    <div className={`person${hasImg ? " has-img" : ""}${person.photoMode === "card" ? " person--card" : ""}`} ref={root} aria-hidden="true">
       <div className="person__stage" ref={stage}>
         <div className="person__glow" />
         <svg className="orbit orbit--back" viewBox="-300 -80 600 160" preserveAspectRatio="none">

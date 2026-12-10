@@ -39,6 +39,14 @@ Headings support `*word*` for the gold italic accent and a line break (`\n`).
 | `GITHUB_REPO` | — | `owner/repo`, e.g. `AdhamAjlan/islam-sayed-portfolio` |
 | `GITHUB_BRANCH` | `main` | Branch to commit to |
 
-## Assets
+## Images & files
 
-Files in `public/`: `viora-logo.jpg`, `Islam_Sayed_CV.pdf`. Add Islam's cut-out portrait (transparent PNG, waist-up) as `public/islam.png` and it appears in the hero automatically.
+In edit mode:
+
+- **Hero photo** — press *Upload photo / Change photo* on the hero. The background is removed in the browser (no server or API key; the AI model downloads once, ~30 s), then choose **Use cut-out** (person steps out of the globe) or **Use original as card** (framed card). The style can be switched later in **Links → Hero photo style** (`person.photoMode`: `cutout` | `card`).
+- **Logo** — click the Viora logo, or use **Links**.
+- **CV** — **Links → CV (PDF) → Upload**.
+
+Uploads (PNG, JPG, WEBP, AVIF, PDF, max 4 MB) go to `public/assets/uploads/`: written to disk locally, committed to GitHub when hosted (the site then uses the file's `raw.githubusercontent.com` link so it shows immediately).
+
+Background removal uses [`@imgly/background-removal`](https://github.com/imgly/background-removal-js), licensed AGPL-3.0 — this repository's source stays public to comply.

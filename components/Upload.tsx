@@ -1,31 +1,43 @@
 "use client";
 
 // Pick a file → POST /api/upload → put the returned link into the JSON at `path`.
+// The hero portrait goes through <PortraitUploader> instead (background removal first).
 import { useState } from "react";
-import { toast } from "@/lib/site";
+import { openPortraitUploader, toast } from "@/lib/site";
 import { useEdit } from "./Edit";
+
+export const IMAGE_TYPES = "image/png,image/jpeg,image/webp,image/avif";
+
+export async function uploadFile(file: Blob, name: string): Promise<string> {
+  const body = new FormData();
+  body.append("file", file instanceof File ? file : new File([file], name, { type: file.type }));
+  const res = await fetch("/api/upload", { method: "POST", body });
+  const data = (await res.json()) as { ok: boolean; url?: string; error?: string };
+  if (!data.ok || !data.url) throw new Error(data.error || "Upload failed");
+  return data.url;
+}
+
+export function pickFile(accept: string): Promise<File | null> {
+  return new Promise(resolve => {
+    const input = document.createElement("input");
+    input.type = "file"; input.accept = accept;
+    input.onchange = () => resolve(input.files?.[0] ?? null);
+    input.click();
+  });
+}
 
 export function useUpload() {
   const { set } = useEdit();
   const [busy, setBusy] = useState<string | null>(null);
 
-  const upload = (path: string, accept = "image/png,image/jpeg,image/webp,image/avif") => {
-    const input = document.createElement("input");
-    input.type = "file"; input.accept = accept;
-    input.onchange = async () => {
-      const file = input.files?.[0];
-      if (!file) return;
-      setBusy(path); toast("Uploading…");
-      try {
-        const body = new FormData(); body.append("file", file);
-        const res = await fetch("/api/upload", { method: "POST", body });
-        const data = (await res.json()) as { ok: boolean; url?: string; error?: string };
-        if (data.ok && data.url) { set(path, data.url); toast("Uploaded — press Save changes to keep it"); }
-        else toast(data.error || "Upload failed");
-      } catch { toast("Upload failed — check your connection"); }
-      setBusy(null);
-    };
-    input.click();
+  const upload = async (path: string, accept = IMAGE_TYPES) => {
+    if (path === "person.photo") { openPortraitUploader(); return; }
+    const file = await pickFile(accept);
+    if (!file) return;
+    setBusy(path); toast("Uploading…");
+    try { set(path, await uploadFile(file, file.name)); toast("Uploaded — press Save changes to keep it"); }
+    catch (e) { toast((e as Error).message || "Upload failed — check your connection"); }
+    setBusy(null);
   };
 
   return { upload, busy };

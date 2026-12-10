@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useEdit, getPath } from "./Edit";
 import { toast } from "@/lib/site";
 import { UploadButton } from "./Upload";
+import PortraitUploader from "./PortraitUploader";
 
 const IMG = "image/png,image/jpeg,image/webp,image/avif";
 // [json path, label, accepted upload types (if the field can take a file)]
@@ -14,7 +15,7 @@ const LINK_FIELDS: [path: string, label: string, accept?: string][] = [
   ["person.phoneHref", "Phone link (tel:+20…)"],
   ["person.linkedin", "LinkedIn URL"],
   ["person.cv", "CV (PDF)", "application/pdf"],
-  ["person.photo", "Hero photo (transparent PNG)", IMG],
+  ["person.photo", "Hero photo", IMG],
   ["company.website", "Company website"],
   ["company.facebook", "Company Facebook"],
   ["company.logo", "Company logo", IMG],
@@ -46,9 +47,17 @@ export default function AdminBar() {
 
   return (
     <div className="admin">
+      <PortraitUploader />
       {links && (
         <div className="admin__panel">
           <div className="admin__panel-head"><b>Links &amp; files</b><button onClick={() => setLinks(false)}>✕</button></div>
+          <label className="admin__file">
+            <small>Hero photo style</small>
+            <select value={String(getPath(content, "person.photoMode") ?? "cutout")} onChange={e => set("person.photoMode", e.target.value)}>
+              <option value="cutout">Cut-out — person steps out of the globe (transparent PNG)</option>
+              <option value="card">Card — photo shown as a framed card</option>
+            </select>
+          </label>
           {LINK_FIELDS.map(([p, label, accept]) => {
             const value = String(getPath(content, p) ?? "");
             return (
