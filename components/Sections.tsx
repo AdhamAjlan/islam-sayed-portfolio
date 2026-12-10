@@ -6,6 +6,7 @@ import ParticleGlobe from "./ParticleGlobe";
 import HeroPerson from "./HeroPerson";
 import StatValue from "./StatValue";
 import CopyEmail from "./CopyEmail";
+import CompanyLogo from "./CompanyLogo";
 import { CapIcon, FileIcon, LinkedInIcon, PhoneIcon } from "./Icons";
 
 export function Hero({ c }: { c: Content }) {
@@ -86,11 +87,7 @@ export function Company({ c }: { c: Content }) {
         <div className="co rv">
           <div className="co__main">
             <div className="co__brand">
-              <div className="co__logo">
-                <span>{co.name[0]}</span>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {co.logo && <img src={co.logo} alt={`${co.name} logo`} />}
-              </div>
+              <CompanyLogo />
               <div><small>Company</small><T as="b" p="company.name" /><T p="company.tagline" /></div>
             </div>
             <T as="p" className="co__desc" p="company.description" />

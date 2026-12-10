@@ -4,19 +4,25 @@
 // that passes behind him and in front of him. Tilts in 3D with the cursor.
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { useContent } from "./Edit";
+import { useContent, useEdit } from "./Edit";
+import { useUpload } from "./Upload";
 import { prefersReducedMotion } from "@/lib/site";
 
 const ARROW = "M8 0 L-5 -5 L-2.5 0 L-5 5 Z";
 
 export default function HeroPerson() {
   const { person } = useContent();
+  const { editing } = useEdit();
+  const { upload, busy } = useUpload();
   const root = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const opBack = useRef<SVGPathElement>(null);
   const opFront = useRef<SVGPathElement>(null);
   const [hasImg, setHasImg] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
+  // a new photo (e.g. just uploaded) gets a fresh chance to load
+  const [src, setSrc] = useState(person.photo);
+  if (src !== person.photo) { setSrc(person.photo); setHasImg(false); setImgFailed(false); }
 
   useEffect(() => {
     const reduce = prefersReducedMotion();
@@ -55,16 +61,21 @@ export default function HeroPerson() {
             <defs><linearGradient id="silG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2b7e8b" /><stop offset="1" stopColor="#0a3f4a" /></linearGradient></defs>
             <path fill="url(#silG)" d="M200 70c48 0 82 38 82 92 0 44-22 82-50 96v26c60 12 128 44 146 110l14 126H8l14-126c18-66 86-98 146-110v-26c-28-14-50-52-50-96 0-54 34-92 82-92z" />
           </svg>
-          {!imgFailed && (
+          {!imgFailed && src && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={person.photo} alt="" onLoad={() => setHasImg(true)} onError={() => setImgFailed(true)} />
+            <img key={src} src={src} alt="" onLoad={() => setHasImg(true)} onError={() => setImgFailed(true)} />
           )}
         </div>
         <svg className="orbit orbit--front" viewBox="-300 -80 600 160" preserveAspectRatio="none">
           <g transform="rotate(-10)"><path d="M 280 0 A 280 62 0 0 1 -280 0" /><path className="op" ref={opFront} d={ARROW} /></g>
         </svg>
-        <div className="person__hint">Portrait · islam.png</div>
+        <div className="person__hint">Portrait · transparent PNG</div>
       </div>
+      {editing && (
+        <button type="button" className="btn btn--gold person__upload" onClick={() => upload("person.photo")} disabled={busy === "person.photo"}>
+          {busy === "person.photo" ? "Uploading…" : hasImg ? "Change photo" : "Upload photo"}
+        </button>
+      )}
     </div>
   );
 }

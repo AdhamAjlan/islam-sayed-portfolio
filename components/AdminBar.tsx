@@ -4,17 +4,20 @@
 import { useState } from "react";
 import { useEdit, getPath } from "./Edit";
 import { toast } from "@/lib/site";
+import { UploadButton } from "./Upload";
 
-const LINK_FIELDS: [path: string, label: string][] = [
+const IMG = "image/png,image/jpeg,image/webp,image/avif";
+// [json path, label, accepted upload types (if the field can take a file)]
+const LINK_FIELDS: [path: string, label: string, accept?: string][] = [
   ["person.email", "Email"],
   ["person.phone", "Phone (shown)"],
   ["person.phoneHref", "Phone link (tel:+20…)"],
   ["person.linkedin", "LinkedIn URL"],
-  ["person.cv", "CV file path"],
-  ["person.photo", "Hero photo path"],
+  ["person.cv", "CV (PDF)", "application/pdf"],
+  ["person.photo", "Hero photo (transparent PNG)", IMG],
   ["company.website", "Company website"],
   ["company.facebook", "Company Facebook"],
-  ["company.logo", "Company logo path"],
+  ["company.logo", "Company logo", IMG],
 ];
 
 export default function AdminBar() {
@@ -46,12 +49,22 @@ export default function AdminBar() {
       {links && (
         <div className="admin__panel">
           <div className="admin__panel-head"><b>Links &amp; files</b><button onClick={() => setLinks(false)}>✕</button></div>
-          {LINK_FIELDS.map(([p, label]) => (
-            <label key={p}>
-              <small>{label}</small>
-              <input value={String(getPath(content, p) ?? "")} onChange={e => set(p, e.target.value)} />
-            </label>
-          ))}
+          {LINK_FIELDS.map(([p, label, accept]) => {
+            const value = String(getPath(content, p) ?? "");
+            return (
+              <label key={p} className={accept ? "admin__file" : undefined}>
+                <small>{label}</small>
+                <span className="admin__row">
+                  {accept && accept !== "application/pdf" && value && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="admin__thumb" src={value} alt="" />
+                  )}
+                  <input value={value} onChange={e => set(p, e.target.value)} />
+                  {accept && <UploadButton path={p} accept={accept} />}
+                </span>
+              </label>
+            );
+          })}
         </div>
       )}
       <div className="admin__bar">

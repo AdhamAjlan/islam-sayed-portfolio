@@ -339,3 +339,13 @@ html.has-plane [contenteditable], html.has-plane [contenteditable] * { cursor: t
 .toast { z-index: 220; }
 html.is-editing .toast { bottom: 96px; }
 @media (max-width: 600px) { html.is-editing .toast { bottom: 150px; } }
+
+/* ───────── CMS: uploads ───────── */
+.person__upload { position: absolute; left: 50%; top: 6%; transform: translateX(-50%); z-index: 5; pointer-events: auto; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+.co__logo--edit { cursor: pointer; border: 0; padding: 0; outline: 1px dashed rgba(251,168,5,.6); outline-offset: 4px; }
+.co__logo--edit i { position: absolute; inset: auto 0 0 0; padding: 4px 0; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-align: center; background: rgba(5,42,51,.85); color: var(--gold-2); z-index: 2; }
+.admin__row { display: flex; gap: 8px; align-items: center; }
+.admin__row input { flex: 1; min-width: 0; }
+.admin__up { height: 42px !important; padding: 0 14px; flex: none; }
+.admin__thumb { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; background: rgba(255,255,255,.06); border: 1px solid var(--stroke-2); flex: none; }
+.admin__file { grid-column: 1 / -1; }
