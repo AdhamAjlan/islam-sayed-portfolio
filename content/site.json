@@ -15,8 +15,7 @@
     "phoneHref": "tel:+201006670222",
     "linkedin": "",
     "cv": "/Islam_Sayed_CV.pdf",
-    "photo": "/islam.png",
-    "photoMode": "cutout"
+    "photo": "/islam.png"
   },
   "hero": {
     "status": "Founder & CEO · Viora Travel · Egypt",
@@ -135,7 +134,7 @@
       },
       {
         "label": "Specialties",
-        "value": "Hajj & Umrah"
+        "value": "Hajj & Umrah · MICE"
       },
       {
         "label": "Clients",
@@ -165,7 +164,7 @@
       {
         "code": "STOP 01 · TRAVCO",
         "year": "2008 — 2010",
-        "title": "Accountant, Travco Holidays",
+        "title": "Accountant, Travco Holiday",
         "text": "Handled day-to-day accounting transactions, kept accurate financial records and supported account reconciliations.",
         "tags": [
           "Accounting",
