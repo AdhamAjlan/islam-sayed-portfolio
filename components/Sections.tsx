@@ -152,6 +152,8 @@ export function Capabilities({ c }: { c: Content }) {
 
 export function Contact({ c }: { c: Content }) {
   const p = c.person;
+  // drop share-tracking parameters (?utm_source=…) that LinkedIn adds to copied links
+  const linkedin = p.linkedin.split("?")[0];
   return (
     <section className="contact" id="contact">
       <div className="wrap">
@@ -163,9 +165,9 @@ export function Contact({ c }: { c: Content }) {
             <div className="c-avail"><i className="live" /><T p="contact.availability" /></div>
           </div>
           <div className="c-list">
-            <a className="c-item c-item--li" href={p.linkedin || "#contact"} target={p.linkedin ? "_blank" : undefined} rel="noopener">
+            <a className="c-item c-item--li" href={linkedin || "#contact"} target={linkedin ? "_blank" : undefined} rel="noopener">
               <span className="c-ic"><LinkedInIcon /></span>
-              <span><small>LinkedIn</small><b className={p.linkedin ? "" : "ph"}>{p.linkedin ? p.linkedin.replace(/^https?:\/\/(www\.)?/, "") : c.contact.linkedinPlaceholder}</b></span>
+              <span><small>LinkedIn</small><b className={linkedin ? "" : "ph"}>{linkedin ? linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") : c.contact.linkedinPlaceholder}</b></span>
               <span className="c-arrow">↗</span>
             </a>
             <CopyEmail />

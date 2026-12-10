@@ -109,7 +109,7 @@ section { position: relative; }
 @media (max-width: 860px) { .hero__hud { display: none; } .hero__content { bottom: 5vh; } }
 
 /* hero person — transparent-background cutout that "steps out" of the globe */
-.person { position: absolute; z-index: 2; bottom: 0; left: 72%; width: min(46vw, 600px); margin-left: calc(min(46vw, 600px) / -2); height: 90%;
+.person { position: absolute; z-index: 2; bottom: 0; left: 72%; width: min(42vw, 560px); margin-left: calc(min(42vw, 560px) / -2); height: min(82%, 760px);
   perspective: 1200px; pointer-events: none; }
 .person__stage { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
 .person__glow { position: absolute; left: 50%; top: 22%; width: 78%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
@@ -453,3 +453,11 @@ html.is-editing .toast { bottom: 96px; }
 .cl__logo img.is-color { filter: none; opacity: .9; }
 :root[data-theme="light"] .cl__logo img.is-color { filter: grayscale(1); opacity: .75; }
 :root[data-theme="light"] .cl:hover .cl__logo img.is-color { filter: none; opacity: 1; }
+
+/* cut-out photo: soften the straight edges where the original photo cropped the shoulders */
+.person:not(.person--card) .person__fig img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 97%), linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 97%), linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-composite: intersect;
+}
