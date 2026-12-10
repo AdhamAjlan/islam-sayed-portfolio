@@ -334,3 +334,8 @@ html.has-plane [contenteditable], html.has-plane [contenteditable] * { cursor: t
 .login__card label small { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
 .login__card .btn { justify-content: center; width: 100%; }
 .login__err { color: #ff8a7a; font-size: 13px; }
+
+/* keep the save message above the admin bar */
+.toast { z-index: 220; }
+html.is-editing .toast { bottom: 96px; }
+@media (max-width: 600px) { html.is-editing .toast { bottom: 150px; } }
