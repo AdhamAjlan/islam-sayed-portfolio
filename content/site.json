@@ -1,0 +1,378 @@
+{
+  "person": {
+    "firstName": "Islam",
+    "lastName": "Sayed",
+    "title": "Founder & CEO",
+    "headline": [
+      "Travel & Tourism Executive",
+      "Founder & CEO",
+      "Business Development"
+    ],
+    "intro": "16+ years across financial management, branch leadership and business development in travel & tourism — now building Viora Travel.",
+    "location": "Egypt",
+    "email": "islam.sayed@vioratraveleg.com",
+    "phone": "+20 100 667 0222",
+    "phoneHref": "tel:+201006670222",
+    "linkedin": "",
+    "cv": "/Islam_Sayed_CV.pdf",
+    "photo": "/islam.png"
+  },
+  "hero": {
+    "status": "Founder & CEO · Viora Travel · Egypt",
+    "ctaPrimary": "View my journey →",
+    "ctaSecondary": "Get in touch"
+  },
+  "nav": [
+    {
+      "href": "#about",
+      "label": "About"
+    },
+    {
+      "href": "#company",
+      "label": "Viora"
+    },
+    {
+      "href": "#journey",
+      "label": "Journey"
+    },
+    {
+      "href": "#experience",
+      "label": "Experience"
+    },
+    {
+      "href": "#principles",
+      "label": "Principles"
+    },
+    {
+      "href": "#contact",
+      "label": "Contact"
+    }
+  ],
+  "stats": [
+    {
+      "value": 16,
+      "suffix": "+",
+      "label": "Years in travel & tourism"
+    },
+    {
+      "value": 11,
+      "suffix": "",
+      "label": "Years leading Travco's Aswan branch"
+    },
+    {
+      "value": 5,
+      "suffix": "",
+      "label": "Tourism segments covered"
+    },
+    {
+      "value": 2025,
+      "suffix": "",
+      "label": "Founded Viora Travel"
+    }
+  ],
+  "about": {
+    "label": "About",
+    "heading": "Leading with *vision,*\nbuilding with people.",
+    "text": "I'm a travel and tourism executive with 16+ years of progressive experience across financial management, branch leadership and business development. I grew through successive roles at Travco Holidays — from Accountant to Accounts Manager to Aswan Branch Manager — before founding Viora Travel in 2025.",
+    "facts": [
+      {
+        "label": "Based in",
+        "value": "Egypt"
+      },
+      {
+        "label": "Current role",
+        "value": "Founder & CEO, Viora Travel"
+      },
+      {
+        "label": "Education",
+        "value": "B.Com · South Valley University"
+      },
+      {
+        "label": "Experience",
+        "value": "16+ years in tourism"
+      }
+    ],
+    "statement": "From the numbers behind a branch to the strategy behind a company — I build travel businesses that clients and partners can trust."
+  },
+  "company": {
+    "label": "Currently leading",
+    "heading": "Founder & CEO of *Viora Travel.*",
+    "name": "Viora Travel",
+    "tagline": "Exceptional Travel, Endless Luxury.",
+    "logo": "/viora-logo.jpg",
+    "website": "https://vioratraveleg.com",
+    "facebook": "https://www.facebook.com/people/Viora-Travel/61590999161756/",
+    "description": "I founded Viora Travel in 2025 and lead its strategic direction and day-to-day executive management — driving business development, corporate client acquisition and relationships with suppliers and industry partners across every tourism segment.",
+    "services": [
+      "Inbound Tourism",
+      "Outbound Tourism",
+      "Domestic Travel",
+      "Hajj & Umrah",
+      "Hotel & Airline Contracting",
+      "MICE & Corporate Travel"
+    ],
+    "facts": [
+      {
+        "label": "Role",
+        "value": "Founder & CEO"
+      },
+      {
+        "label": "Industry",
+        "value": "Travel & Tourism"
+      },
+      {
+        "label": "Founded",
+        "value": "2025"
+      },
+      {
+        "label": "Headquarters",
+        "value": "Egypt"
+      },
+      {
+        "label": "Segments",
+        "value": "Inbound · Outbound · Domestic"
+      },
+      {
+        "label": "Specialties",
+        "value": "Hajj & Umrah · MICE"
+      },
+      {
+        "label": "Clients",
+        "value": "Corporate & Leisure"
+      },
+      {
+        "label": "Focus",
+        "value": "Strategy & Commercial Growth"
+      }
+    ]
+  },
+  "journey": {
+    "label": "The Journey",
+    "heading": "Every stop, *a lesson.*",
+    "hint": "Scroll to fly the route",
+    "stops": [
+      {
+        "code": "DEPARTURE",
+        "year": "2007",
+        "title": "Bachelor of Commerce",
+        "text": "Graduated from South Valley University with a grade of Very Good — the commerce and finance foundation for everything that followed.",
+        "tags": [
+          "South Valley University",
+          "Commerce"
+        ]
+      },
+      {
+        "code": "STOP 01 · TRAVCO",
+        "year": "2008 — 2010",
+        "title": "Accountant, Travco Holidays",
+        "text": "Handled day-to-day accounting transactions, kept accurate financial records and supported account reconciliations.",
+        "tags": [
+          "Accounting",
+          "Reconciliation"
+        ]
+      },
+      {
+        "code": "STOP 02 · TRAVCO",
+        "year": "2010 — 2013",
+        "title": "Accounts Manager",
+        "text": "Managed accounting activities, financial reporting and account monitoring, and supported management with financial information.",
+        "tags": [
+          "Financial Reporting",
+          "Oversight"
+        ]
+      },
+      {
+        "code": "STOP 03 · ASWAN",
+        "year": "2013 — 2024",
+        "title": "Aswan Branch Manager",
+        "text": "Took full responsibility for branch management and operations — leading teams across sales, operations and service delivery, and growing corporate clients and partner networks.",
+        "tags": [
+          "Branch Leadership",
+          "Corporate Clients"
+        ]
+      },
+      {
+        "code": "STOP 04 · VIORA",
+        "year": "2025",
+        "title": "Founded Viora Travel",
+        "text": "Launched Viora Travel as Founder & CEO, leading strategy, business development, corporate client acquisition and supplier partnerships.",
+        "tags": [
+          "Founder & CEO",
+          "Strategy"
+        ]
+      },
+      {
+        "code": "ARRIVAL · NEXT",
+        "year": "Today",
+        "title": "Growing Viora",
+        "text": "Building Viora across inbound, outbound and domestic tourism, Hajj & Umrah and MICE — with exceptional travel as the standard.",
+        "tags": [
+          "Growth",
+          "MICE"
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "label": "Experience · Travco Holidays",
+    "heading": "16 years that built *the foundation.*",
+    "roles": [
+      {
+        "company": "Travco Holidays",
+        "role": "Aswan Branch Manager",
+        "period": "2013 — 2024",
+        "main": true,
+        "points": [
+          "Held full responsibility for branch management and operations, excluding accounting functions.",
+          "Led branch teams and oversaw sales, operations, service delivery and business performance.",
+          "Managed corporate client relationships and developed business opportunities and partner networks."
+        ],
+        "kpis": [
+          {
+            "value": "11",
+            "label": "Years in charge"
+          },
+          {
+            "value": "16+",
+            "label": "Years at Travco"
+          },
+          {
+            "value": "3",
+            "label": "Roles held"
+          }
+        ]
+      },
+      {
+        "company": "Travco Holidays",
+        "role": "Accounts Manager",
+        "period": "2010 — 2013",
+        "points": [
+          "Managed accounting activities, financial reporting, account monitoring and reconciliations.",
+          "Supported management with financial information and oversight of accounting processes."
+        ]
+      },
+      {
+        "company": "Travco Holidays",
+        "role": "Accountant",
+        "period": "2008 — 2010",
+        "points": [
+          "Handled day-to-day accounting transactions and maintained accurate financial records.",
+          "Supported account reconciliations and routine financial documentation."
+        ]
+      }
+    ]
+  },
+  "principles": {
+    "label": "Leadership Principles",
+    "heading": "How I *lead.*",
+    "items": [
+      {
+        "title": "Strategy that reaches the front line",
+        "text": "As Founder & CEO I set Viora's strategic direction and stay close to day-to-day executive management. A strategy only counts when it shows up in how every trip is delivered."
+      },
+      {
+        "title": "Read the business through its numbers",
+        "text": "Five years in accounting and financial reporting taught me to understand a business from its figures first. Every commercial decision I make starts there."
+      },
+      {
+        "title": "Relationships over transactions",
+        "text": "From corporate accounts in Aswan to Viora's partners today, growth has always come from long-term relationships with clients, suppliers and industry partners."
+      },
+      {
+        "title": "The team is the experience",
+        "text": "Eleven years leading branch teams across sales, operations and service delivery showed me that a traveller's experience is only as strong as the team behind it."
+      }
+    ]
+  },
+  "capabilities": {
+    "label": "Capabilities",
+    "heading": "What I *bring* to the table.",
+    "groups": [
+      {
+        "title": "Tourism Segments",
+        "icon": "globe",
+        "items": [
+          {
+            "label": "Inbound Tourism",
+            "code": "INB"
+          },
+          {
+            "label": "Outbound Tourism",
+            "code": "OUT"
+          },
+          {
+            "label": "Domestic Travel",
+            "code": "DOM"
+          },
+          {
+            "label": "Hajj & Umrah",
+            "code": "H&U"
+          },
+          {
+            "label": "MICE & Incentive Travel",
+            "code": "MICE"
+          }
+        ]
+      },
+      {
+        "title": "Leadership & Growth",
+        "icon": "chart",
+        "items": [
+          {
+            "label": "Travel & Tourism Management",
+            "code": "01"
+          },
+          {
+            "label": "Business Development & Partnerships",
+            "code": "02"
+          },
+          {
+            "label": "Corporate Client Relations",
+            "code": "03"
+          },
+          {
+            "label": "Team Leadership",
+            "code": "04"
+          },
+          {
+            "label": "Hotel & Airline Contracting",
+            "code": "05"
+          }
+        ]
+      },
+      {
+        "title": "Operations & Finance",
+        "icon": "bars",
+        "items": [
+          {
+            "label": "Branch & Operations Management",
+            "code": "01"
+          },
+          {
+            "label": "Financial Management & Reporting",
+            "code": "02"
+          },
+          {
+            "label": "Accounting & Reconciliation",
+            "code": "03"
+          },
+          {
+            "label": "Supplier & Partner Networks",
+            "code": "04"
+          },
+          {
+            "label": "Service Delivery",
+            "code": "05"
+          }
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "label": "Next destination",
+    "heading": "Let's *talk.*",
+    "lead": "Corporate travel, MICE, Hajj & Umrah programmes or a new partnership — let's talk about where Viora can take you.",
+    "availability": "Open to new partnerships",
+    "linkedinPlaceholder": "Add LinkedIn profile link"
+  }
+}

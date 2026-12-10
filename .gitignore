@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.env
+.env*.local
+# earlier single-file HTML prototypes
+static-version
