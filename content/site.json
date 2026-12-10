@@ -155,52 +155,62 @@
       {
         "name": "Fresh",
         "sector": "Home Appliances",
-        "logo": "/assets/clients/fresh.svg"
+        "logo": "/assets/clients/fresh.svg",
+        "keepColor": true
       },
       {
         "name": "Saudi German Hospital",
         "sector": "Healthcare",
-        "logo": "/assets/clients/saudi-german.svg"
+        "logo": "/assets/clients/saudi-german.svg",
+        "keepColor": false
       },
       {
         "name": "Metrotec",
         "sector": "Water Meter Manufacturing",
-        "logo": ""
+        "logo": "",
+        "keepColor": false
       },
       {
         "name": "PET",
         "sector": "Plastics Manufacturing",
-        "logo": ""
+        "logo": "",
+        "keepColor": false
       },
       {
         "name": "pladis",
         "sector": "Food & Snacks · Türkiye",
-        "logo": "/assets/clients/pladis.png"
+        "logo": "/assets/clients/pladis.png",
+        "keepColor": false
       },
       {
         "name": "Ahdaf",
         "sector": "Corporate Client",
-        "logo": ""
+        "logo": "",
+        "keepColor": false
       },
       {
         "name": "Citadel International School",
         "sector": "Education",
-        "logo": ""
+        "logo": "",
+        "keepColor": false
       },
       {
         "name": "Cemex",
         "sector": "Building Materials",
-        "logo": "/assets/clients/cemex.svg"
+        "logo": "/assets/clients/cemex.svg",
+        "keepColor": false
       },
       {
         "name": "Midea",
         "sector": "Home Appliances",
-        "logo": "/assets/clients/midea.png"
+        "logo": "/assets/clients/midea.png",
+        "keepColor": false
       },
       {
         "name": "Wadi El Nil Cement",
         "sector": "Cement",
-        "logo": ""
+        "logo": "",
+        "keepColor": false
       }
     ]
   },

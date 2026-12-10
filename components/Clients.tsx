@@ -1,6 +1,7 @@
 "use client";
 
 // Client logo wall. Logos render as monochrome marks in the site's colours and show their real colours on hover.
+// Badge-style logos (white text on a colour shape) set "keepColor": true so they stay legible.
 // Clients without a logo file get a typographic wordmark. In edit mode, click a logo to upload a new one.
 import { R, T, useContent, useEdit } from "./Edit";
 import { useUpload } from "./Upload";
@@ -24,7 +25,7 @@ export default function Clients() {
           {clients.items.map((c, i) => {
             const mark = c.logo
               // eslint-disable-next-line @next/next/no-img-element
-              ? <img src={c.logo} alt={`${c.name} logo`} loading="lazy" />
+              ? <img src={c.logo} alt={`${c.name} logo`} loading="lazy" className={"keepColor" in c && c.keepColor ? "is-color" : undefined} />
               : <span className="cl__word">{c.name}</span>;
             return (
               <li className="cl rv" key={i}>

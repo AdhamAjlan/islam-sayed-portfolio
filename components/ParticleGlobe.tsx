@@ -124,7 +124,6 @@ export default function ParticleGlobe() {
         <div className="hint">Destination</div>
         <div className="hud__dest" style={{ opacity: fade ? 0 : 1 }}>{label}</div>
         <div className="hud__dots">{SHAPES.map((s, i) => <i key={s} className={i === shape ? "on" : ""} />)}</div>
-        <div className="hint hud__hint"><b>Move</b> your cursor · <b>click</b> to change destination</div>
       </div>
     </>
   );

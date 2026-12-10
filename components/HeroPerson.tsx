@@ -47,9 +47,9 @@ export default function HeroPerson() {
       opFront.current!.style.opacity = front ? "1" : "0"; opBack.current!.style.opacity = front ? "0" : ".7";
     };
     tick();
-    const intro = reduce ? null : gsap.from(root.current, { opacity: 0, y: 60, duration: 1.6, ease: "power3.out", delay: .3 });
+    const intro = reduce ? null : gsap.fromTo(root.current, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.6, ease: "power3.out", delay: .3 });
 
-    return () => { cancelAnimationFrame(raf); removeEventListener("pointermove", onMove); io.disconnect(); intro?.kill(); };
+    return () => { cancelAnimationFrame(raf); removeEventListener("pointermove", onMove); io.disconnect(); intro?.revert(); };
   }, []);
 
   return (
